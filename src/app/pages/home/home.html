@@ -1,0 +1,33 @@
+
+<h2>Guía de Televisiónn</h2>
+
+<input type="text" [(ngModel)]="letra" placeholder="Ingrese una letra">
+<button (click)="buscar()">Buscar</button>
+
+<div style="margin-top:20px;">
+
+  <div *ngFor="let item of resultados" class="card"
+       [ngStyle]="{
+         'background-color': item.show.rating?.average >= 8 ? 'gold' : '#eee'
+       }">
+
+    <img *ngIf="item.show.image" [src]="item.show.image.medium">
+
+    <h3>{{ item.show.name }}</h3>
+
+    <p>
+      Rating:
+      <strong>
+        {{ item.show.rating?.average ?? 'Sin calificar' }}
+      </strong>
+    </p>
+
+    <button (click)="toggleWatch(item)">
+      {{ estaEnWatchlist(item.show.id) ? 'Dejar de seguir' : 'Seguir' }}
+    </button>
+  </div>
+</div>
+
+
+
+
